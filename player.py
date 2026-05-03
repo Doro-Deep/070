@@ -10,6 +10,7 @@ class Player(pygame.sprite.Sprite):
         self.vel_x = 0
         self.facing_right = True
         self.on_ground = False
+        self.prev_rect = None
         self.image = pygame.Surface((self.width, self.height), pygame.SRCALPHA)
         self.rect = self.image.get_rect(topleft=(x, y))
         self._draw_bunny()
@@ -57,6 +58,8 @@ class Player(pygame.sprite.Sprite):
                 self.facing_right = True
                 self._draw_bunny()
         
+        self.prev_rect = self.rect.copy()
+        
         self.vel_y += config.GRAVITY
         
         if self.vel_y > 15:
@@ -84,13 +87,31 @@ class Player(pygame.sprite.Sprite):
         return None
 
     def _check_platform_collision(self, platform):
-        if not self.rect.colliderect(platform.rect):
+        if self.prev_rect is None:
             return False
         
-        bottom_before = self.rect.bottom - self.vel_y
-        if bottom_before <= platform.rect.top:
-            return True
-        return False
+        prev_bottom = self.prev_rect.bottom
+        curr_bottom = self.rect.bottom
+        
+        player_left = self.rect.left
+        player_right = self.rect.right
+        
+        platform_left = platform.rect.left
+        platform_right = platform.rect.right
+        platform_top = platform.rect.top
+        
+        horizontal_overlap = (player_right > platform_left) and (player_left < platform_right)
+        
+        if not horizontal_overlap:
+            return False
+        
+        tolerance = 3
+        
+        was_above = prev_bottom <= platform_top + tolerance
+        
+        is_now_below = curr_bottom >= platform_top - tolerance
+        
+        return was_above and is_now_below
 
     def get_offset_y(self, threshold=config.SCREEN_HEIGHT // 2):
         if self.rect.top < threshold:
