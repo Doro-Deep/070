@@ -32,7 +32,7 @@ class Player(pygame.sprite.Sprite):
         pygame.draw.circle(surf, config.WHITE, (14, 14), 1)
         pygame.draw.circle(surf, config.WHITE, (18, 14), 1)
         
-        pygame.draw.ellipse(surf, config.DARK_PINK, (15, 18), 2, 1)
+        pygame.draw.ellipse(surf, config.DARK_PINK, (14, 18, 4, 2))
         pygame.draw.arc(surf, config.DARK_PINK, (12, 18, 8, 4), 0.2, 2.9, 1)
         
         pygame.draw.circle(surf, config.WHITE, (10, 28), 3)
