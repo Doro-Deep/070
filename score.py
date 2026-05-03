@@ -10,14 +10,14 @@ class ScoreManager:
         if not os.path.exists(config.HIGH_SCORE_FILE):
             return 0
         try:
-            with open(config.HIGH_SCORE_FILE, "r") as f:
+            with open(config.HIGH_SCORE_FILE, "r", encoding="utf-8") as f:
                 return int(f.read().strip())
         except (ValueError, IOError):
             return 0
 
     def _save_high_score(self):
         try:
-            with open(config.HIGH_SCORE_FILE, "w") as f:
+            with open(config.HIGH_SCORE_FILE, "w", encoding="utf-8") as f:
                 f.write(str(self.high_score))
         except IOError:
             pass

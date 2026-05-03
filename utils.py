@@ -1,9 +1,52 @@
 import pygame
 import random
+import os
 import config
 
-def draw_text(screen, text, size, x, y, color=config.WHITE, center=False):
+FONT_CACHE = {}
+FONT_PATHS = [
+    "C:/Windows/Fonts/simhei.ttf",
+    "C:/Windows/Fonts/msyh.ttc",
+    "C:/Windows/Fonts/simsun.ttc",
+    "C:/Windows/Fonts/msyhbd.ttc",
+]
+
+def get_chinese_font(size):
+    global FONT_CACHE
+    
+    cache_key = size
+    if cache_key in FONT_CACHE:
+        return FONT_CACHE[cache_key]
+    
+    for font_path in FONT_PATHS:
+        if os.path.exists(font_path):
+            try:
+                font = pygame.font.Font(font_path, size)
+                FONT_CACHE[cache_key] = font
+                return font
+            except Exception:
+                continue
+    
+    try:
+        font = pygame.font.SysFont("simhei", size)
+        FONT_CACHE[cache_key] = font
+        return font
+    except Exception:
+        pass
+    
+    try:
+        font = pygame.font.SysFont("microsoftyahei", size)
+        FONT_CACHE[cache_key] = font
+        return font
+    except Exception:
+        pass
+    
     font = pygame.font.Font(None, size)
+    FONT_CACHE[cache_key] = font
+    return font
+
+def draw_text(screen, text, size, x, y, color=config.WHITE, center=False):
+    font = get_chinese_font(size)
     text_surface = font.render(text, True, color)
     text_rect = text_surface.get_rect()
     if center:

@@ -51,13 +51,19 @@ class Game:
                 self.running = False
             elif event.type == pygame.KEYDOWN:
                 if self.state == "menu":
-                    if event.key in (pygame.K_SPACE, pygame.K_RETURN):
+                    if event.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER):
                         self._reset_game()
                 elif self.state == "gameover":
-                    if event.key in (pygame.K_SPACE, pygame.K_RETURN):
+                    if event.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER):
                         self._reset_game()
                     elif event.key == pygame.K_ESCAPE:
                         self.state = "menu"
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                if event.button == 1:
+                    if self.state == "menu":
+                        self._reset_game()
+                    elif self.state == "gameover":
+                        self._reset_game()
 
     def _update(self):
         if self.state != "playing":
